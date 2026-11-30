@@ -1,0 +1,6 @@
+CLAUDE.md
+node_modules/
+hoja-de-ruta.md
+hoja-de-ruta-*.md
+!ejemplo/hoja-de-ruta.md
+*.ics

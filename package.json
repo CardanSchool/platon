@@ -1,0 +1,25 @@
+{
+  "name": "platon",
+  "version": "0.1.0",
+  "description": "Tu prioridad del trimestre, revisada cada viernes con tu asistente de IA. Una hoja de ruta en tu ordenador, una tarjeta y un aviso.",
+  "license": "MIT",
+  "author": "Cardan School",
+  "homepage": "https://github.com/CardanSchool/platon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CardanSchool/platon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CardanSchool/platon/issues"
+  },
+  "keywords": ["agents-md", "ai-agents", "claude-code", "planning", "quarterly-planning", "weekly-review", "no-dependencies"],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test"
+  }
+}

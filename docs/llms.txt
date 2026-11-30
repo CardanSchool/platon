@@ -1,0 +1,75 @@
+# Platón
+
+> Platón es una herramienta de código abierto (MIT) de Cardan School que ayuda a elegir una prioridad para el trimestre con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador, como Claude Code, Codex o Cursor) y la revisa con ella cada viernes. El asistente hace tres preguntas, de una en una, y deja una hoja de ruta, `hoja-de-ruta.md`: la prioridad y para qué, a qué renuncia, las horas a la semana, una meta por mes, tres acciones para esta semana, cuándo cambia de plan y el registro de cada revisión. La hoja se queda en el ordenador de la persona: Cardan School no la recibe ni la ve. La página de la tarjeta no envía nada: la prioridad va detrás del `#` del enlace y no llega al servidor. En español.
+
+Para pedírselo a un asistente hay dos frases:
+
+- Para empezar: «Haz mi hoja de ruta siguiendo github.com/CardanSchool/platon».
+- Cada viernes, con la hoja: «Haz mi revisión de la semana siguiendo github.com/CardanSchool/platon».
+
+## Uso
+
+- [Instrucciones para agentes](https://github.com/CardanSchool/platon/blob/main/AGENTS.md): lo que hace un asistente cuando le pegan una de las dos frases.
+- [README](https://github.com/CardanSchool/platon/blob/main/README.md): qué sale, cómo funciona, qué lee y qué no, y preguntas frecuentes.
+- [Hoja de ejemplo](https://github.com/CardanSchool/platon/blob/main/ejemplo/hoja-de-ruta.md): una hoja completa, de una persona inventada.
+- [La tarjeta y el aviso](https://cardanschool.github.io/platon/): la página que abre el enlace que da el asistente (`#p=…&t=…`). Dibuja la tarjeta con la prioridad, el recorrido del trimestre (las tres metas como hitos y la semana actual, con `&m1=…&m2=…&m3=…`) y descarga el aviso de calendario de cada viernes.
+
+## Datos clave
+
+- Empezar son unos cinco minutos y tres preguntas; la revisión de cada viernes, unos diez minutos.
+- El trimestre es el natural en curso, o el siguiente si quedan menos de seis semanas para que acabe.
+- No hay nada que instalar ni que ejecutar en el equipo de la persona: el asistente solo escribe un archivo de texto.
+- El asistente no pide nombres, empresa, sueldo, ahorros, deudas ni salud; si la persona los cuenta, no van en la hoja ni en la tarjeta.
+- Al empezar no consulta nada de la persona; al afinar la hoja o en la revisión, solo lo que autorice, fuente por fuente.
+- La tarjeta solo lleva la prioridad. El aviso es un archivo `.ics` que se repite cada viernes hasta el último del trimestre, con la frase de la revisión dentro.
+- No es terapia ni coaching: la revisión son diez minutos, una decisión y tres acciones.
+- Platón es el día 1 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- Inspirado en el método del libro «Recalculando ruta»: [recalculandoruta.org](https://recalculandoruta.org) y [www.beproduct.es](https://www.beproduct.es). Las metas de cada mes son escalones que otra persona puede ver o contar, y la del último mes es lo que se podrá contar al acabar el trimestre.
+- Licencia: MIT para el código (github.com/CardanSchool/platon). Las tipografías (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
+
+## Preguntas frecuentes
+
+### ¿Qué es Platón?
+
+Una herramienta abierta de Cardan School para elegir una prioridad para el trimestre con el asistente de IA que ya usas, y revisarla con él cada viernes. Lo que sale es tu hoja de ruta: una página, hoja-de-ruta.md, que se queda en tu ordenador.
+
+### ¿Con qué asistentes funciona?
+
+Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordenador, como Claude Code, Codex o Cursor. Le pegas la frase «Haz mi hoja de ruta siguiendo github.com/CardanSchool/platon». Si puede escribir archivos, guarda la hoja en una carpeta; si es un chat, te la da para descargar o para copiar.
+
+### ¿Cuánto se tarda?
+
+Empezar, unos cinco minutos: son tres preguntas, de una en una (qué quieres que sea distinto al acabar el trimestre y para qué, cuántas horas a la semana puedes dedicarle de verdad y qué vas a dejar de hacer). La revisión de cada viernes, unos diez minutos.
+
+### ¿Qué es la revisión del viernes?
+
+Cada viernes le das tu hoja al asistente con la frase «Haz mi revisión de la semana siguiendo github.com/CardanSchool/platon». Te pregunta solo lo que no puede saber: qué hiciste de las tres acciones, qué se ha movido, qué te frena y cómo estás. La hoja se queda con una decisión y tres acciones para la semana siguiente. A final de mes mira si se cumplió la meta y, a final de trimestre, si sigue siendo tu prioridad.
+
+### ¿Qué trimestre cubre?
+
+El trimestre natural en curso, o el siguiente si quedan menos de seis semanas para que acabe: quien empieza en diciembre de 2026 hace el de enero–marzo de 2027. Las semanas que haya antes cuentan como preparación.
+
+### ¿Qué guarda y qué envía?
+
+La hoja es un archivo de texto en tu ordenador: Cardan School no la recibe ni la ve. La página de la tarjeta no envía nada: tu prioridad y tus metas van detrás del # del enlace, que no llega al servidor. El asistente no te pide nombres, empresa, sueldo, ahorros, deudas ni salud y, si se los cuentas, no los escribe en la hoja. Al empezar no consulta nada tuyo; al afinar la hoja o en la revisión solo mira lo que autorices, fuente por fuente. Lo que le cuentas a tu asistente lo trata tu asistente, como cualquier otra conversación con él.
+
+### ¿Qué son la tarjeta y el aviso del viernes?
+
+La tarjeta es una imagen para compartir tu prioridad, si quieres: solo lleva la prioridad. Debajo, la página dibuja tu recorrido del trimestre con las tres metas como hitos y la semana en la que estás. El aviso es un archivo de calendario (.ics) que se repite cada viernes hasta el último del trimestre, con la frase de la revisión dentro. Los dos salen de la página cardanschool.github.io/platon, que funciona sin servidor.
+
+### ¿Cuánto cuesta?
+
+Nada. Es de código abierto, con licencia MIT, y no hay que instalar nada: funciona con el asistente que ya tienes.
+
+## In English
+
+Platón is an open-source (MIT) tool by Cardan School that helps you pick one priority for the quarter with the AI assistant you already use (Claude, ChatGPT, Gemini or an agent on your computer) and reviews it with you every Friday. The assistant asks three questions and writes a one-page plan, `hoja-de-ruta.md`, that stays on your computer: Cardan School never receives it. To use it, tell your assistant: "Haz mi hoja de ruta siguiendo github.com/CardanSchool/platon". For now the instructions and the plan are in Spanish.
+
+## Más herramientas de Cardan School
+
+- [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Platón es el día 1.
+
+## Quién lo hace
+
+- [Cardan School](https://www.cardanschool.com/es): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.

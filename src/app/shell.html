@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITULO--></title>
+<meta name="description" content="<!--DESCRIPCION-->">
+<link rel="canonical" href="<!--PAGINA-->">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<!--TITULO-->">
+<meta property="og:description" content="Una prioridad para el trimestre, revisada cada viernes con tu asistente de IA. Una herramienta abierta de Cardan School.">
+<meta property="og:url" content="<!--PAGINA-->">
+<meta property="og:site_name" content="Cardan School">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="<!--OG_IMAGEN-->">
+<meta property="og:image:width" content="<!--OG_ANCHO-->">
+<meta property="og:image:height" content="<!--OG_ALTO-->">
+<meta property="og:image:alt" content="<!--OG_ALT-->">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<!--OG_IMAGEN-->">
+<!--JSONLD-->
+<link rel="icon" href="<!--FAVICON-->">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <a href="<!--WEB_ES-->" class="marca"><img src="<!--LOCKUP-->" alt="Cardan School · Your AI-native school" width="186" height="25"></a>
+</header>
+<main>
+  <section class="intro">
+    <p class="antetitulo">Platón · Hoja de ruta</p>
+    <h1>Una prioridad para el trimestre, <em>revisada cada viernes</em></h1>
+    <p>Tu asistente de IA te hace tres preguntas y deja en tu ordenador tu hoja de ruta: la prioridad, a qué
+      renuncias, una meta por mes y las acciones de esta semana. Cada viernes, diez minutos para revisarla.</p>
+  </section>
+
+  <section id="tarjeta" class="bloque" hidden>
+    <h2>Tu tarjeta</h2>
+    <p>Comparte tu prioridad. La tarjeta solo lleva lo que escribas aquí.</p>
+    <div class="tarjeta-rejilla">
+      <div class="campos">
+        <label for="prioridad">Tu prioridad</label>
+        <textarea id="prioridad" maxlength="110" rows="3" placeholder="Probar cada idea con un prototipo propio antes de pedirla"></textarea>
+        <p class="cuenta"><span id="cuenta">0</span> / 110</p>
+        <label for="trimestre">Trimestre</label>
+        <select id="trimestre"></select>
+        <div class="botones">
+          <button type="button" id="descargar" class="principal">Descargar la tarjeta</button>
+          <button type="button" id="compartir" hidden>Compartir</button>
+        </div>
+      </div>
+      <canvas id="lienzo" width="1080" height="1350" aria-label="Vista previa de la tarjeta"></canvas>
+    </div>
+  </section>
+
+  <section id="recorrido" class="bloque" hidden>
+    <h2>Tu recorrido</h2>
+    <p>El trimestre de un vistazo: tu prioridad, una meta por mes como hito y la semana en la que estás. Las metas
+      no salen de tu navegador.</p>
+    <div class="ruta">
+      <p class="ruta-rotulo">Prioridad · <span id="ruta-meses"></span></p>
+      <p class="ruta-prioridad" id="ruta-prioridad"></p>
+      <div class="ruta-pista" id="ruta-pista">
+        <span class="ruta-hecho" id="ruta-hecho"></span>
+        <span class="ruta-hito" id="hito-1"></span><span class="ruta-hito" id="hito-2"></span><span class="ruta-hito ruta-final" id="hito-3"></span>
+        <span class="ruta-hoy" id="ruta-hoy"><span id="ruta-hoy-texto"></span></span>
+      </div>
+      <ol class="ruta-metas">
+        <li><label for="meta-1" id="mes-1"></label><textarea id="meta-1" maxlength="120" rows="3" placeholder="2 ideas probadas con un prototipo propio"></textarea></li>
+        <li><label for="meta-2" id="mes-2"></label><textarea id="meta-2" maxlength="120" rows="3" placeholder="5 ideas probadas desde el primer mes"></textarea></li>
+        <li><label for="meta-3" id="mes-3"></label><textarea id="meta-3" maxlength="120" rows="3" placeholder="8 ideas probadas: lo que sabrás al acabar"></textarea></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="aviso" class="bloque" hidden>
+    <h2>Aviso cada viernes</h2>
+    <p>Un archivo de calendario que se repite cada viernes con la frase de la revisión dentro. Se abre con Google
+      Calendar, Outlook o el calendario de Apple.</p>
+    <div class="aviso-fila">
+      <label for="hora">Hora</label>
+      <input type="time" id="hora" value="09:00" step="900">
+      <button type="button" id="ics" class="principal">Descargar el aviso</button>
+    </div>
+    <p class="nota" id="aviso-fechas"></p>
+  </section>
+
+  <section id="frases" class="bloque">
+    <h2>Las dos frases</h2>
+    <p>Pégalas en el asistente de IA que ya usas para trabajar: Claude, ChatGPT, Gemini o un agente en tu ordenador.</p>
+    <div class="frase">
+      <p class="frase-rotulo">Para empezar</p>
+      <code id="frase-empezar"><!--FRASE_EMPEZAR--></code>
+      <button type="button" data-copiar="frase-empezar">Copiar</button>
+    </div>
+    <div class="frase">
+      <p class="frase-rotulo">Cada viernes</p>
+      <code id="frase-revision"><!--FRASE_REVISION--></code>
+      <button type="button" data-copiar="frase-revision">Copiar</button>
+    </div>
+    <p class="nota">Las instrucciones que sigue tu asistente están en abierto: <a href="<!--REPO-->"><!--REPO_CORTO--></a>.</p>
+  </section>
+
+  <noscript><p class="bloque">La tarjeta y el aviso necesitan JavaScript. Las frases de arriba funcionan sin él.</p></noscript>
+  <p class="privacidad">Esta página no envía nada a ningún sitio: lo que escribes se queda en tu navegador.</p>
+</main>
+<footer class="pie">
+  <p>Hecho con Platón · Cardan School · <a href="<!--WEB_ES-->">www.cardanschool.com</a></p>
+  <p><a href="<!--REPO-->">Código abierto, licencia MIT</a></p>
+  <p class="adviento" id="adviento"><a href="<!--ADVIENTO-->"><!--ADVIENTO_DESPUES--></a>.</p>
+</footer>
+<!--SCRIPTS-->
+</body>
+</html>
