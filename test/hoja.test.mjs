@@ -64,6 +64,8 @@ test('AGENTS.md pide metas que se puedan contar, cuadra la renuncia con las hora
   // El evento: en el pie y sugerido en el último mensaje, hasta el 19/12; el crédito, la última línea y corta
   const ultimo = a.slice(a.indexOf('### 2.10 '), a.indexOf('## 3. ')).replace(/\s+/g, ' ');
   assert.ok(ultimo.includes('quizá te sirva') && ultimo.includes('[apúntate](https://www.beproduct.es/'), 'el último mensaje sugiere el evento');
+  assert.ok(ultimo.includes('Hasta el 18 de diciembre de 2026') && ultimo.includes('El mismo 19 de diciembre de 2026') &&
+    ultimo.includes('evento online de hoy, de 10:00 a 13:00'), 'el mismo 19, el último mensaje dice «hoy» y la hora');
   assert.ok(EVENTO.startsWith('Si estás buscando') && !/^¿/.test(EVENTO), 'el evento, como sugerencia');
   const plantilla = a.slice(a.indexOf('```markdown'), a.indexOf('```', a.indexOf('```markdown') + 3)).trimEnd().split('\n');
   assert.equal(plantilla[plantilla.length - 1], CREDITO, 'el crédito es la última línea de la hoja');
@@ -76,6 +78,45 @@ test('AGENTS.md enseña el mismo formato que lee el código', () => {
   for (const t of APARTADOS) assert.ok(a.includes(`## ${t}`), `AGENTS.md no lleva el apartado «${t.trim()}»`);
   for (const l of [CREDITO, INSPIRADO, EVENTO]) assert.ok(a.includes(l), `AGENTS.md no lleva tal cual: ${l.slice(0, 50)}…`);
   for (const r of ['Prioridad', 'Para qué', 'Lo sabré al acabar el trimestre si']) assert.ok(a.includes(`- **${r}:**`));
+});
+
+test('el título del apartado 5 lleva el año, en el ejemplo y en la plantilla', () => {
+  assert.match(ejemplo, /^## 5\. Acciones de la semana del 14 al 18 de diciembre de 2026$/m);
+  assert.deepEqual(leerHoja(ejemplo).avisos, []);
+  const sinAno = leerHoja(ejemplo.replace('al 18 de diciembre de 2026\n', 'al 18 de diciembre\n'));
+  assert.deepEqual(sinAno.errores, [], 'una hoja de antes, sin el año, sigue valiendo');
+  assert.ok(sinAno.avisos.some((x) => x.includes('apartado 5 lleva el año')));
+  assert.ok(rd('AGENTS.md').includes('## 5. Acciones de la semana del <día> al <día, mes y año>'));
+});
+
+// Lo que vieron las pruebas del 2026-11-30: pasos de AGENTS.md que se contradecían o se quedaban cortos.
+test('AGENTS.md no se contradice entre pasos', () => {
+  const a = rd('AGENTS.md').replace(/\r\n/g, '\n');
+  const i = (t) => { const n = a.indexOf(t); assert.ok(n >= 0, `AGENTS.md: falta «${t}»`); return n; };
+  const p = (de, a2) => a.slice(i(de), i(a2)).replace(/\s+/g, ' ');
+  const revision = p('## 3. La revisión del viernes', '**Fin de mes.**');
+  // 3.5: lo hecho queda en el registro; las acciones nuevas, sin marcar
+  assert.ok(!revision.includes('marca las acciones hechas'), 'el 3.5 no marca y luego sustituye');
+  assert.ok(revision.includes('ahí queda lo que hizo de las tres acciones') && revision.includes('sin marcar'));
+  // 3.6: en la revisión la hoja se guarda encima; el «no lo pises» del 2.5 es para Empezar
+  assert.ok(revision.includes('en el mismo archivo, encima del anterior'), 'el 3.6 no remite al «no lo pises» del 2.5');
+  assert.ok(revision.includes('en la primera, desde el día en que empezó la hoja'), 'qué se consulta en la primera revisión');
+  // 2.8 y 2.10: la frase de la revisión sale una vez; la primera revisión es la «Próxima revisión» de la hoja
+  assert.ok(!p('### 2.8 ', '### 2.9 ').includes('dale la frase de la revisión'), 'sin aviso, la frase no sale dos veces');
+  const ultimo = p('### 2.10 ', '## 3. ');
+  assert.ok(ultimo.includes('la misma que la «Próxima revisión» de la hoja') && ultimo.includes('la ruta completa'));
+  // Festivos en viernes: los dos del trimestre de quien empieza en diciembre, con su día bien puesto
+  const fechas = p('## 1. Lo que vale siempre', '### Hasta el 19');
+  assert.ok(fechas.includes('Si una acción o una revisión caen en un festivo'));
+  for (const f of ['viernes 25 de diciembre de 2026', 'viernes 1 de enero de 2027']) {
+    assert.ok(fechas.includes(f), `falta «${f}»`);
+    assert.equal(typeof fechaIso(f), 'string', `«${f}»: día de la semana equivocado`);
+  }
+  assert.ok(fechas.includes('No marques su género hasta que lo sepas'));
+  // «Los meses solo en el título» no choca con «en marzo» dentro de una meta: la regla es de los títulos
+  assert.ok(p('## 4. La hoja', '```markdown').includes('Los títulos de los apartados no llevan los meses del trimestre'));
+  // Afinar no guarda un cambio sin que la persona lo vea bien (paso 1: «Propones, no decides»)
+  assert.ok(p('### 2.7 ', '### 2.8 ').includes('guárdalo cuando le parezca bien'));
 });
 
 test('las fechas se comprueban con su día de la semana', () => {

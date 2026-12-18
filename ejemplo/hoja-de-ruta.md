@@ -24,7 +24,7 @@ Los documentos de requisitos largos para ideas que nadie ha probado.
 | Febrero | 5 ideas probadas con un prototipo propio desde enero | 5 enlaces con sus notas, y al menos una idea descartada o cambiada por lo que salió | Pendiente |
 | Marzo | 8 ideas probadas con un prototipo propio, y ninguna petición a desarrollo en marzo sin el suyo | Hay 8 enlaces que se abren y cada petición de marzo enlaza su prototipo y las notas de la prueba | Pendiente |
 
-## 5. Acciones de la semana del 14 al 18 de diciembre
+## 5. Acciones de la semana del 14 al 18 de diciembre de 2026
 
 - [ ] Hacer el primer prototipo de la idea elegida, aunque solo tenga una pantalla.
 - [ ] Escribir las tres preguntas que haré a quien lo pruebe.

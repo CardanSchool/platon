@@ -117,6 +117,9 @@ export function leerHoja(texto) {
     }
   }
   if (sec[5] !== undefined) {
+    // El título del 5 lleva las fechas de su semana con el año: la hoja se lee semanas después (aviso, para que las
+    // hojas de antes sigan valiendo)
+    if (!/\b\d{4}$/.test(heads[4][0].trim())) avisos.push('El título del apartado 5 lleva el año («… al 18 de diciembre de 2026»).');
     const acc = sec[5].split('\n').filter((l) => /^- \[[ xX]\] /.test(l));
     if (acc.length !== 3) errores.push(`Hay ${acc.length} acciones y son 3.`);
     acc.forEach((l, i) => largo(`Acción ${i + 1}`, l.slice(6), 120));
